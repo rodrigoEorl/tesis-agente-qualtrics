@@ -1,0 +1,1023 @@
+[
+  {
+    "name": "this_returns_all_audit_event_types",
+    "description": "This will return all audit event types",
+    "method": "GET",
+    "path": "/audit-events",
+    "area": "Audit Exports",
+    "parameters": [],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/retrieve-audit-events/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "retrieves_the_status_of_an_export_job",
+    "description": "Returns the status of an export job. Once the status is completed it will also return a file id to download the audit events",
+    "method": "GET",
+    "path": "/audit-exports/{exportId}",
+    "area": "Audit Exports",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/get-export-by-id/",
+    "verified_on": "2026-12-07"
+  },{
+    "name": "retrieves_a_download_for_an_export_job",
+    "description": "This will download the audit events export.",
+    "method": "GET",
+    "path": "/audit-exports/{exportId}/files/{fileId}",
+    "area": "Audit Exports",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the export job"
+      },
+      {
+        "name": "fileId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the file to download"
+      }
+    ],
+    "has_example_response": false,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/download-events/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_events",
+    "description": "Retrieve the collection of events by activity type and time interval. Not every activityType query param will function on every query; see List Activity Types to determine which activityType query parameters can be used.",
+    "method": "GET",
+    "path": "/logs",
+    "area": "Audits",
+    "parameters": [
+      {
+        "name": "activityType",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The type of audit event for which you want the logs"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The brand you want to search for"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The user you want to search for"
+      },
+      {
+        "name": "directoryId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Directory"
+      },
+      {
+        "name": "groupId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Group"
+      },
+      {
+        "name": "contactId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Contact"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of events to return per request"
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Determines how the events are organized/ordered in the response, can be asc or dsc"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "It contains the next page token value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call"
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The inclusive start date to begin searching for events from. If not supplied, will default to -7 days from the end date."
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The exclusive end date to stop searching for events at. If not supplied, will default to +7 days from the start date."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audits/list-events/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_directories_for_a_brand",
+    "description": "Using this API, the client can retrieve a list of directories with summary information for each directory.",
+    "method": "GET",
+    "path": "/directories",
+    "area": "Directories",
+    "parameters": [
+      {
+        "name": "includeCount",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "Parameter that determines whether to retrieve the contact count"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/directories/get-directories/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_directory_contacts",
+    "description": "Retrieve the contacts in a specific directory. For the last page of results, the value associated with nextPage will be null.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of contacts to return per request. Values above 100 are treated as 100."
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/list-directory-contacts/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "get_directory_contact",
+    "description": "Retrieve a single contact from a specific directory. This API call is only available to XM Directory users.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/{contactId}",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "contactId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired contact"
+      },
+      {
+        "name": "includeSegments",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether to include the contacts' segment memberships data in the response"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/get-directory-contact/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "get_directory_contact_history",
+    "description": "Retrieve the history for contacts in a directory. For the last page of results, the value associated with nextPage will be null. This API call is only available to XM Directory users.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/{contactId}/history",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "contactId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired contact"
+      },
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The desired history type to query with. Possible values: email, response, SMS, WhatsApp, ThirdPartyDistribution (default: email)"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of history entries to return per request (>= 1 and <= 1000, default: 100)"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/get-directory-contact-history/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_opted_out_directory_contacts",
+    "description": "Retrieve the contacts, in a specific directory, who have opted out. For the last page of results, the value associated with nextPage will be null. This API call is only available to XM Directory users and is not available for XMD Lite directories.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/optedOutContacts",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 1 and <= 100, default: 100)"
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The date before which unsubscribed contacts should be excluded. If excluded, all unsubscribed contacts are included regardless of the date on which they unsubscribed from the directory."
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_mailing_lists",
+    "description": "Return a list of the mailing lists in an XM Directory. For the last page of results, the value associated with nextPage will be null. Only available to XM Directory users; contactCount is an approximate value.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/mailinglists",
+    "area": "Mailing Lists",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID"
+      },
+      {
+        "name": "ownerId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "To query for shared mailing lists available to the user, set ownerId to a user-groupId."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 0, default: 100)"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      },
+      {
+        "name": "includeCount",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "When set to true will include the contact count, when set false that count will show zero and the count will not occur."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/mailingLists/list-mailing-lists/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_opted_out_contacts_in_mailing_list",
+    "description": "Return a list of contacts in a mailing list who have opted out.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/mailinglists/{mailingListId}/optedOutContacts",
+    "area": "Mailing List Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID"
+      },
+      {
+        "name": "mailingListId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired mailing list"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 1 and <= 50, default: 50)"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The bounced date of the email from which to begin searching for opted-out contacts in the mailing list."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/mailingListContacts/list-mailing-list-opted-out-contacts/?_highlight=opted",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "list_contact_frequency_rules",
+    "description": "List all contact-frequency rules.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/frequencyrules",
+    "area": "Contact Frequency",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of items to return per request. (>= 1 and <= 500, default: 100)"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contactFrequency/list-contact-frequency-rules/?_highlight=frequency",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "list_surveys",
+    "description": "Returns a list of all surveys, including metadata. For more information about using the survey APIs, see Managing Surveys.",
+    "method": "GET",
+    "path": "/surveys",
+    "area": "Surveys CRUD API",
+    "parameters": [
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/surveys/list-surveys/",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "get_questions",
+    "description": "Return a list of a survey questions.",
+    "method": "GET",
+    "path": "/survey-definitions/{surveyId}/questions",
+    "area": "Qualtrics Survey API",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey Id"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/get-questions/",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "retrieve_a_survey_response",
+    "description": "Retrieves a survey response from a survey",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/responses/{responseId}",
+    "area": "Single Survey Responses",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "responseId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Response ID"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/singleResponses/get-response/",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "get_response_export_progress",
+    "description": "Retrieves the status of a response export for the given `exportProgressId`. Please note you will find the `exportProgressId` in the Export Responses POST respon",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/export-responses/{exportProgressId}",
+    "area": "Surveys Response Import/Export",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "exportProgressId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_an_update_embedded_data_job_s_progress",
+    "description": "Get the progress for an update responses job",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/update-responses/{progressId}",
+    "area": "Survey Response-Batch Update and Delete Responses",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "progressId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_distributions",
+    "description": "Return a list of all distributions.\n\nThe new string-based pagination functionality enables performance improvements. To opt in, append the query parameter `useN",
+    "method": "GET",
+    "path": "/distributions",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "mailingListId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "(Required) The ID of the survey to which the distribution belongs."
+      },
+      {
+        "name": "distributionRequestType",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Specify the type of distribution. Possible values are: `Invite`, `ThankYou`, `Reminder`, `Email`, `Portal`, `PortalInvit"
+      },
+      {
+        "name": "sendStartDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "sendEndDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "useNewPaginationScheme",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_distribution",
+    "description": "Retrieve a distribution.\n<!--From Readme\nThe values are self evident, with the exception of:\n\n* **skip**—skip sending email, e.g., due to contact frequency rule",
+    "method": "GET",
+    "path": "/distributions/{distributionId}",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "distributionId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "(Required) The ID of the survey to which the distribution belongs."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_distribution_links",
+    "description": "Return a list of individual distribution links for an existing distribution.\n\n<!-- theme: warning -->\n> ### Email Status Always Shows \"Not Sent\"\n> While email s",
+    "method": "GET",
+    "path": "/distributions/{distributionId}/links",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "distributionId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "(Required) The ID of the survey to which the distribution belongs."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_sms_distribution",
+    "description": "Returns all SMS distributions for a survey\n\nThis API uses a 16-second timeout instead of the default timeout.",
+    "method": "GET",
+    "path": "/distributions/sms",
+    "area": "SMS Distributions",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "(Required) The survey ID associated with the SMS distributions"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "retrieve_tickets_for_account",
+    "description": "Using the provided query parameters, the API client can filter and retrieve a subset of tickets, instead of the entire collection if desired.\n<!--From Readme-->",
+    "method": "GET",
+    "path": "/tickets",
+    "area": "Ticketing",
+    "parameters": [
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The maximum number of tickets to return per request"
+      },
+      {
+        "name": "ownerId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The owner of the ticket"
+      },
+      {
+        "name": "ticketStatus",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket status"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket status"
+      },
+      {
+        "name": "priority",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket priority"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The attribute to sort results by"
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The order to sort results by."
+      },
+      {
+        "name": "allTickets",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A flag for returning all of an organization's tickets, if user is an admin"
+      },
+      {
+        "name": "newFormat",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Flag used to request the new list tickets response format."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "retrieve_root_causes_for_a_ticket",
+    "description": "Using the ticket key, get the root causes for a ticket. \n<!--From Readme-->\n<!-- theme: info -->\n\n>### This API call is only available to organizations that hav",
+    "method": "GET",
+    "path": "/tickets/{ticketKey}/rootCauses",
+    "area": "Ticketing",
+    "parameters": [
+      {
+        "name": "ticketKey",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_ticket_export_job_status",
+    "description": "Get the export status for a given `exportId`. Use the `fileId` provided in the response body once the export status is complete to download the file.",
+    "method": "GET",
+    "path": "/ticket-exports/{exportId}/status",
+    "area": "Ticketing",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_users",
+    "description": "Return a list of all users in the collection.\n<!--From Readme-->\nFor more information about using the user APIs, see [Managing Users](../../../../docs/Guides/Co",
+    "method": "GET",
+    "path": "/users",
+    "area": "Users",
+    "parameters": [
+      {
+        "name": "username",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The username of a user."
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_user_api_token",
+    "description": "Retrieves the API token for a user in an organization.\n<!--From Readme-->\nYou must be an organization admin in the specified user's organization in order to ret",
+    "method": "GET",
+    "path": "/users/{userId}/apitoken",
+    "area": "Users",
+    "parameters": [
+      {
+        "name": "userId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_users_in_group",
+    "description": "Return a list of users in a specific group.\n<!--From Readme-->\n<!-- theme: warning -->\n\n>### Administrator Request\n>To use this call you must be a Qualtrics bra",
+    "method": "GET",
+    "path": "/groups/{groupId}/members",
+    "area": "Groups",
+    "parameters": [
+      {
+        "name": "groupId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_imported_data_project_schema",
+    "description": "Retrieve the Imported Data Project schema.",
+    "method": "GET",
+    "path": "/imported-data-projects/{idpSourceId}",
+    "area": "Imported Data Project",
+    "parameters": [
+      {
+        "name": "idpSourceId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "get_export_progress",
+    "description": "Retrieves the status of a export for the given `jobId`. Please note you will find the `jobId` in the Export POST response in the `jobId` field. \n\nIf you receive",
+    "method": "GET",
+    "path": "/imported-data-projects/{idpSourceId}/exports/{jobId}",
+    "area": "Imported Data Project",
+    "parameters": [
+      {
+        "name": "idpSourceId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "jobId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_library_questions",
+    "description": "Lists the library questions for the caller of this API.",
+    "method": "GET",
+    "path": "/libraries/{libraryId}/survey/questions",
+    "area": "Library",
+    "parameters": [
+      {
+        "name": "libraryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  },
+  {
+    "name": "list_library_blocks",
+    "description": "Lists the library blocks for the caller of this API.",
+    "method": "GET",
+    "path": "/libraries/{libraryId}/survey/blocks",
+    "area": "Library",
+    "parameters": [
+      {
+        "name": "libraryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "",
+    "verified_on": ""
+  }
+]
