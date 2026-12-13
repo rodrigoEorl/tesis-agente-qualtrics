@@ -508,7 +508,7 @@
   },
   {
     "name": "get_response_export_progress",
-    "description": "Retrieves the status of a response export for the given `exportProgressId`. Please note you will find the `exportProgressId` in the Export Responses POST respon",
+    "description": "Retrieves the status of a response export for the given exportProgressId. Please note you will find the exportProgressId in the Export Responses POST response in the progressId field.",
     "method": "GET",
     "path": "/surveys/{surveyId}/export-responses/{exportProgressId}",
     "area": "Surveys Response Import/Export",
@@ -518,49 +518,23 @@
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Survey ID"
       },
       {
         "name": "exportProgressId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Export progressId returned by the start export call."
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
-  },
-  {
-    "name": "get_an_update_embedded_data_job_s_progress",
-    "description": "Get the progress for an update responses job",
-    "method": "GET",
-    "path": "/surveys/{surveyId}/update-responses/{progressId}",
-    "area": "Survey Response-Batch Update and Delete Responses",
-    "parameters": [
-      {
-        "name": "surveyId",
-        "in": "path",
-        "type": "string",
-        "required": true,
-        "description": ""
-      },
-      {
-        "name": "progressId",
-        "in": "path",
-        "type": "string",
-        "required": true,
-        "description": ""
-      }
-    ],
-    "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/get-export-progress/?_highlight=export&_highlight=responses",
+    "verified_on": "2026-12-08"
   },
   {
     "name": "list_distributions",
-    "description": "Return a list of all distributions.\n\nThe new string-based pagination functionality enables performance improvements. To opt in, append the query parameter `useN",
+    "description": "Return a list of all distributions. The new string-based pagination functionality enables performance improvements. To opt in, append the query parameter useNewPaginationScheme=true.",
     "method": "GET",
     "path": "/distributions",
     "area": "Distributions",
@@ -570,72 +544,72 @@
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Mailing list ID (e.g., CG_012345678901234)."
       },
       {
         "name": "surveyId",
         "in": "query",
         "type": "string",
-        "required": false,
-        "description": "(Required) The ID of the survey to which the distribution belongs."
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
       },
       {
         "name": "distributionRequestType",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "Specify the type of distribution. Possible values are: `Invite`, `ThankYou`, `Reminder`, `Email`, `Portal`, `PortalInvit"
+        "description": "Specify the type of distribution. Possible values are: Invite, ThankYou, Reminder, Email, Portal, PortalInvite, GeneratedInvite."
       },
       {
         "name": "sendStartDate",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Start date filter in date-time format (e.g., 2017-07-21T17:32:28Z)."
       },
       {
         "name": "sendEndDate",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "End date filter in date-time format (e.g., 2017-07-21T17:32:28Z)."
       },
       {
         "name": "pageSize",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Maximum number of items per page (>= 1 and <= 100, default: 100)."
       },
       {
         "name": "skipToken",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Token for paginating through results."
       },
       {
         "name": "offset",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Deprecated start position for pagination (>= 0, default: 0)."
       },
       {
         "name": "useNewPaginationScheme",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Opt in to string-based pagination (default: false)."
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/list-distributions/?_highlight=distributions",
+    "verified_on": "2026-12-08"
   },
   {
     "name": "get_distribution",
-    "description": "Retrieve a distribution.\n<!--From Readme\nThe values are self evident, with the exception of:\n\n* **skip**—skip sending email, e.g., due to contact frequency rule",
+    "description": "Retrieve a distribution. The values are self evident, with the exception of: skip — skip sending email, e.g., due to contact frequency rules, block — e.g., (1) a circuit breaker to prevent send duplicates or (2) user marked the spam button.",
     "method": "GET",
     "path": "/distributions/{distributionId}",
     "area": "Distributions",
@@ -645,23 +619,23 @@
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "DistributionId"
       },
       {
         "name": "surveyId",
         "in": "query",
         "type": "string",
-        "required": false,
-        "description": "(Required) The ID of the survey to which the distribution belongs."
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/get-distribution/?_highlight=distributions",
+    "verified_on": "2026-12-08"
   },
   {
     "name": "list_distribution_links",
-    "description": "Return a list of individual distribution links for an existing distribution.\n\n<!-- theme: warning -->\n> ### Email Status Always Shows \"Not Sent\"\n> While email s",
+    "description": "Returns a list of individual distribution links for an existing distribution. Email status always returns \"Email not sent\" and does not report respondent progress; intended only for links generated (but not sent) via Create Distribution.",
     "method": "GET",
     "path": "/distributions/{distributionId}/links",
     "area": "Distributions",
@@ -671,26 +645,33 @@
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "DistributionId"
       },
       {
         "name": "skipToken",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "SkipToken"
       },
       {
         "name": "surveyId",
         "in": "query",
         "type": "string",
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "string",
         "required": false,
-        "description": "(Required) The ID of the survey to which the distribution belongs."
+        "description": "PageSize (>= 1 and <= 100, default: 100)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/list-distribution-links/?_highlight=links",
+    "verified_on": "2026-12-08"
   },
   {
     "name": "list_sms_distribution",
@@ -703,83 +684,83 @@
         "name": "surveyId",
         "in": "query",
         "type": "string",
-        "required": false,
-        "description": "(Required) The survey ID associated with the SMS distributions"
+        "required": true,
+        "description": "The survey ID associated with the SMS distributions"
       },
       {
         "name": "pageSize",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "PageSize (>= 1 and <= 100, default: 100)"
       },
       {
         "name": "skipToken",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "SkipToken"
       },
       {
         "name": "offset",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": ""
+        "description": "Deprecated offset (>= 0, default: 0)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/sms/list-sms-distributions/?_highlight=sms",
+    "verified_on": "2026-12-08"
   },
   {
     "name": "retrieve_tickets_for_account",
-    "description": "Using the provided query parameters, the API client can filter and retrieve a subset of tickets, instead of the entire collection if desired.\n<!--From Readme-->",
+    "description": "Using the provided query parameters, the API client can filter and retrieve a subset of tickets, instead of the entire collection if desired.",
     "method": "GET",
     "path": "/tickets",
-    "area": "Ticketing",
+    "area": "Ticketing API",
     "parameters": [
       {
         "name": "offset",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "The start position for pagination"
+        "description": "The start position for pagination (>= 0, default: 0)"
       },
       {
         "name": "pageSize",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "The maximum number of tickets to return per request"
+        "description": "The maximum number of tickets to return per request (>= 1 and <= 50, default: 50)"
       },
       {
         "name": "ownerId",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "The owner of the ticket"
+        "description": "The owner of the ticket (^UR_[0-9a-zA-Z]{11,15}$)"
       },
       {
         "name": "ticketStatus",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "A singular ticket status"
+        "description": "A singular ticket status (>= 0)"
       },
       {
         "name": "status",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "A singular ticket status"
+        "description": "A singular ticket status (>= 0)"
       },
       {
         "name": "priority",
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "A singular ticket priority"
+        "description": "A singular ticket priority (>= 0 and <= 2; 0: Low, 1: Medium, 2: High)"
       },
       {
         "name": "sortBy",
@@ -793,7 +774,7 @@
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "The order to sort results by."
+        "description": "The order to sort results by. Possible values: asc, desc"
       },
       {
         "name": "allTickets",
@@ -811,50 +792,57 @@
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/list-tickets/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "retrieve_root_causes_for_a_ticket",
-    "description": "Using the ticket key, get the root causes for a ticket. \n<!--From Readme-->\n<!-- theme: info -->\n\n>### This API call is only available to organizations that hav",
+    "description": "Using the ticket key, get the root causes for a ticket. This API call is only available to organizations that have purchased Closed Loop Follow Up. Organizations not enrolled will receive a 403 with the error code TIK_1.1.",
     "method": "GET",
     "path": "/tickets/{ticketKey}/rootCauses",
-    "area": "Ticketing",
+    "area": "Ticketing API",
     "parameters": [
       {
         "name": "ticketKey",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "The key of the ticket (^T-[0-9]+$)"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The language in which translations should be returned (if they are present)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/get-ticket-root-causes/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "get_ticket_export_job_status",
     "description": "Get the export status for a given `exportId`. Use the `fileId` provided in the response body once the export status is complete to download the file.",
     "method": "GET",
     "path": "/ticket-exports/{exportId}/status",
-    "area": "Ticketing",
+    "area": "Ticketing API",
     "parameters": [
       {
         "name": "exportId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "The id of the export job"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/get-export-status/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "list_users",
-    "description": "Return a list of all users in the collection.\n<!--From Readme-->\nFor more information about using the user APIs, see [Managing Users](../../../../docs/Guides/Co",
+    "description": "Return a list of all users in the collection. For more information about using the user APIs, see Managing Users.",
     "method": "GET",
     "path": "/users",
     "area": "Users",
@@ -864,42 +852,23 @@
         "in": "query",
         "type": "string",
         "required": false,
-        "description": "The username of a user."
+        "description": "The username of a user. (<= 65536 characters)"
       },
       {
         "name": "offset",
         "in": "query",
-        "type": "string",
+        "type": "integer",
         "required": false,
-        "description": "The start position for pagination"
+        "description": "The start position for pagination (>= 0, default: 0)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
-  },
-  {
-    "name": "get_user_api_token",
-    "description": "Retrieves the API token for a user in an organization.\n<!--From Readme-->\nYou must be an organization admin in the specified user's organization in order to ret",
-    "method": "GET",
-    "path": "/users/{userId}/apitoken",
-    "area": "Users",
-    "parameters": [
-      {
-        "name": "userId",
-        "in": "path",
-        "type": "string",
-        "required": true,
-        "description": ""
-      }
-    ],
-    "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/users/list-users/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "list_users_in_group",
-    "description": "Return a list of users in a specific group.\n<!--From Readme-->\n<!-- theme: warning -->\n\n>### Administrator Request\n>To use this call you must be a Qualtrics bra",
+    "description": "Return a list of users in a specific group. Administrator Request: To use this call you must be a Qualtrics brand administrator.",
     "method": "GET",
     "path": "/groups/{groupId}/members",
     "area": "Groups",
@@ -909,115 +878,419 @@
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "The id of the group (^GR_[0-9a-zA-Z]{11,15}$)"
       },
       {
         "name": "offset",
         "in": "query",
-        "type": "string",
+        "type": "integer",
         "required": false,
-        "description": "The start position for pagination"
+        "description": "The start position for pagination (>= 0, default: 0)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
-  },
-  {
-    "name": "get_imported_data_project_schema",
-    "description": "Retrieve the Imported Data Project schema.",
-    "method": "GET",
-    "path": "/imported-data-projects/{idpSourceId}",
-    "area": "Imported Data Project",
-    "parameters": [
-      {
-        "name": "idpSourceId",
-        "in": "path",
-        "type": "string",
-        "required": true,
-        "description": ""
-      }
-    ],
-    "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/groups/list-users-in-group/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "get_export_progress",
-    "description": "Retrieves the status of a export for the given `jobId`. Please note you will find the `jobId` in the Export POST response in the `jobId` field. \n\nIf you receive",
+    "description": "Retrieves the status of a export for the given jobId. Please note you will find the jobId in the Export POST response in the jobId field. If you receive a status of failed, record your requestId and try your export again. Contact support with your requestId and date and time of the call to troubleshoot.",
     "method": "GET",
     "path": "/imported-data-projects/{idpSourceId}/exports/{jobId}",
-    "area": "Imported Data Project",
+    "area": "Imported Data Project API",
     "parameters": [
       {
         "name": "idpSourceId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Source ID for Imported Data Project."
       },
       {
         "name": "jobId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Export jobId returned by the start export call."
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/imported-data-project/get-export-progress/",
+    "verified_on": "2026-12-09"
   },
   {
     "name": "list_library_questions",
     "description": "Lists the library questions for the caller of this API.",
     "method": "GET",
     "path": "/libraries/{libraryId}/survey/questions",
-    "area": "Library",
+    "area": "Library APIs",
     "parameters": [
       {
         "name": "libraryId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "The id for a specific library. (^[0-9a-zA-Z]{1,4}_[0-9a-zA-Z]{11,15}$)"
       },
       {
         "name": "offset",
         "in": "query",
-        "type": "string",
+        "type": "integer",
         "required": false,
-        "description": "The start position for pagination"
+        "description": "The start position for pagination (>= 0, default: 0)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/libraries/list-library-questions/",
+    "verified_on": "2026-12-09"
   },
   {
-    "name": "list_library_blocks",
-    "description": "Lists the library blocks for the caller of this API.",
-    "method": "GET",
-    "path": "/libraries/{libraryId}/survey/blocks",
-    "area": "Library",
+    "name": "start_response_export",
+    "description": "Starts an export of a survey's responses. See the Response Import/Export API Overview for more detail on how to use this endpoint within a workflow.",
+    "method": "POST",
+    "path": "/surveys/{surveyId}/export-responses",
+    "area": "Surveys Response Import/Export API",
     "parameters": [
       {
-        "name": "libraryId",
+        "name": "surveyId",
         "in": "path",
         "type": "string",
         "required": true,
-        "description": ""
+        "description": "Survey ID"
       },
       {
-        "name": "offset",
-        "in": "query",
+        "name": "format",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The format of the export file. Possible values: csv, json, ndjson, spss, tsv, xml (default: csv)"
+      },
+      {
+        "name": "breakoutSets",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, split multi-value fields into columns. (default: true)"
+      },
+      {
+        "name": "compress",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Compress the final export file as a ZIP file. (default: true)"
+      },
+      {
+        "name": "endDate",
+        "in": "body",
         "type": "string",
         "required": false,
-        "description": "The start position for pagination"
+        "description": "Only export responses created before the specified date (or modified before if sortByLastModifiedDate is true), in date-time format. (default: 2100-01-01T01:00:00Z)"
+      },
+      {
+        "name": "exportResponsesInProgress",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Only export responses not yet complete. (default: false)"
+      },
+      {
+        "name": "filterId",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Filter ID to restrict exported responses to those matching the filter."
+      },
+      {
+        "name": "formatDecimalAsComma",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, use a comma as a decimal separator instead of a period. (default: false)"
+      },
+      {
+        "name": "includeDisplayOrder",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, include display order information in your export. (default: false)"
+      },
+      {
+        "name": "limit",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Maximum number of responses to export (>= 0)."
+      },
+      {
+        "name": "multiselectSeenUnansweredRecode",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Recode seen-but-unanswered choices for multi-select questions with this value."
+      },
+      {
+        "name": "newlineReplacement",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Replace newline characters in survey responses with this value (CSV and TSV only)."
+      },
+      {
+        "name": "seenUnansweredRecode",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Recode seen-but-unanswered questions with this value."
+      },
+      {
+        "name": "startDate",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Only export responses created after the specified date (or modified after if sortByLastModifiedDate is true), in date-time format. (default: 1970-01-01T01:00:00Z)"
+      },
+      {
+        "name": "timeZone",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Timezone used to determine response date values. (default: UTC)"
+      },
+      {
+        "name": "useLabels",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Export answer choice text instead of numeric recode values. (default: false)"
+      },
+      {
+        "name": "embeddedDataIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of Embedded Data IDs to export."
+      },
+      {
+        "name": "questionIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of Question IDs to export."
+      },
+      {
+        "name": "surveyMetadataIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of survey metadata field IDs to export."
+      },
+      {
+        "name": "continuationToken",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Continuation token from a previous export to retrieve new or updated responses."
+      },
+      {
+        "name": "allowContinuation",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Set to true to request a continuation token when the export finishes. (default: false)"
+      },
+      {
+        "name": "includeLabelColumns",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Export two columns (recode and label) for fields with answer labels. (default: false)"
+      },
+      {
+        "name": "sortByLastModifiedDate",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Sort responses by modified date instead of creation date. (default: false)"
+      },
+      {
+        "name": "includeWaveWeights",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Include Wave Name and Weight Segment fields if wave weighting is defined. (default: false)"
       }
     ],
     "has_example_response": true,
-    "source_url": "",
-    "verified_on": ""
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/create-export/?_highlight=export&_highlight=respon",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "get_response_export_file",
+    "description": "Retrieves the response export file after the file export process completes. By default, the export file is returned as a ZIP file, but you can request a different file format when you start the export.",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/export-responses/{fileId}/file",
+    "area": "Surveys Response Import/Export API",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "fileId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID given to you after running your Export Progress call. Note that unlike the legacy v3 export API, the fileId is different than the exportId provided after export creation."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/get-export-file/",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "create_a_new_export_job",
+    "description": "This will create a new export job to download audit event data. To use this call you must be a Qualtrics brand administrator.",
+    "method": "POST",
+    "path": "/audit-exports",
+    "area": "Enterprise Audit Service",
+    "parameters": [
+      {
+        "name": "eventName",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "Audit event name to export."
+      },
+      {
+        "name": "userId",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "User ID filter (e.g., UR_123456789)."
+      },
+      {
+        "name": "startDate",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "Start date in date-time format (e.g., 2022-01-15T19:23:51Z)."
+      },
+      {
+        "name": "endDate",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "End date in date-time format (e.g., 2022-01-16T19:23:51Z). Defaults to current time; if current time is not in the same calendar month as startDate, it throws a 400 error."
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/create-export/?_highlight=export&_highlight=audit",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "create_ticket_export",
+    "description": "Create a new export job to download tickets. Use the exportId provided in a successful response to begin polling for the export status. A single user is allowed to have 3 running exports at a given time. The API returns 409 error if a new export request is sent when there are already 3 running exports. You should wait for one of them to finish before creating a new export. You cannot make cross-datacenter proxy calls to this endpoint.",
+    "method": "POST",
+    "path": "/ticket-exports",
+    "area": "Ticketing API",
+    "parameters": [
+      {
+        "name": "fileType",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The file type of the exported file. Values are case sensitive. Possible values: csv, tsv, json (example: csv)"
+      },
+      {
+        "name": "filename",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The name used for the exported file."
+      },
+      {
+        "name": "delimiter",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "The character for separating columns in CSV or TSV file types. Defaulted to ',' for CSV. Defaulted to '\\t' for TSV. Delimiter should not be provided for the TSV filetype. Delimiter will be ignored for the JSON filetype. Possible values: , , ;"
+      },
+      {
+        "name": "decimalSeparator",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "The separator used for numerical fields. For CSV file type, using comma for both delimiter and decimalSeparator is not supported. Possible values: , , ."
+      },
+      {
+        "name": "sourceIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets originating from the provided source projects."
+      },
+      {
+        "name": "ticketStatusIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket statuses. Valid statuses for the brand can be queried using GET /tickets/statuses API (>= 0)."
+      },
+      {
+        "name": "priorityIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket priorities. Valid values are 0 (Low priority), 1 (Medium priority), 2 (High priority). If a value is not provided, tickets with all priorities will be included in the export (>= 0 and <= 2)."
+      },
+      {
+        "name": "ownerIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket owners."
+      },
+      {
+        "name": "roleIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided roles."
+      },
+      {
+        "name": "ticketGroupIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket groups."
+      },
+      {
+        "name": "createdAtDates",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "description": "Filter by creation date range (startDate and endDate)."
+      },
+      {
+        "name": "updatedAtDates",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "description": "Filter by last updated date range (startDate and endDate)."
+      },
+      {
+        "name": "timezone",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Timezone used to determine response date values. Data is recorded in UTC, and this will translate that value to your local time. See Dates and Times for more information on time zone format. If this parameter is not provided, dates are exported in UTC/GMT. (default: UTC, example: America/Chicago)"
+      }
+    ],
+    "has_example_response": true,
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/create-ticket-export/?_highlight=ticket&_highlight=expo",
+    "verified_on": "2026-12-13"
   }
 ]

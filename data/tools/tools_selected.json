@@ -1,0 +1,1315 @@
+[
+  {
+    "name": "list_audit_event_types",
+    "description": "This will return all audit event types",
+    "method": "GET",
+    "path": "/audit-events",
+    "area": "Audit Exports",
+    "parameters": [],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/retrieve-audit-events/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "get_audit_export_status",
+    "description": "Returns the status of an export job. Once the status is completed it will also return a file id to download the audit events",
+    "method": "GET",
+    "path": "/audit-exports/{exportId}",
+    "area": "Audit Exports",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/get-export-by-id/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "download_audit_export_file",
+    "description": "This will download the audit events export.",
+    "method": "GET",
+    "path": "/audit-exports/{exportId}/files/{fileId}",
+    "area": "Audit Exports",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the export job"
+      },
+      {
+        "name": "fileId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the file to download"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/download-events/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_audit_events",
+    "description": "Retrieve the collection of events by activity type and time interval. Not every activityType query param will function on every query; see List Activity Types to determine which activityType query parameters can be used.",
+    "method": "GET",
+    "path": "/logs",
+    "area": "Audits",
+    "parameters": [
+      {
+        "name": "activityType",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The type of audit event for which you want the logs"
+      },
+      {
+        "name": "organizationId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The brand you want to search for"
+      },
+      {
+        "name": "userId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The user you want to search for"
+      },
+      {
+        "name": "directoryId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Directory"
+      },
+      {
+        "name": "groupId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Group"
+      },
+      {
+        "name": "contactId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "An internal globally unique identifier for a Contact"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of events to return per request",
+        "hidden": true
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Determines how the events are organized/ordered in the response, can be asc or dsc"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "It contains the next page token value returned by a previous call to this method. Using this field causes the method to return additional results from the previous method call",
+        "hidden": true
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The inclusive start date to begin searching for events from. If not supplied, will default to -7 days from the end date."
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The exclusive end date to stop searching for events at. If not supplied, will default to +7 days from the start date."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audits/list-events/",
+    "verified_on": "2026-12-07",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_directories",
+    "description": "Using this API, the client can retrieve a list of directories with summary information for each directory.",
+    "method": "GET",
+    "path": "/directories",
+    "area": "Directories",
+    "parameters": [
+      {
+        "name": "includeCount",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "Parameter that determines whether to retrieve the contact count"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/directories/get-directories/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "list_directory_contacts",
+    "description": "Retrieve the contacts in a specific directory. For the last page of results, the value associated with nextPage will be null.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of contacts to return per request. Values above 100 are treated as 100.",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/list-directory-contacts/",
+    "verified_on": "2026-12-07",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "get_directory_contact",
+    "description": "Retrieve a single contact from a specific directory. This API call is only available to XM Directory users.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/{contactId}",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "contactId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired contact"
+      },
+      {
+        "name": "includeSegments",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "Whether to include the contacts' segment memberships data in the response"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/get-directory-contact/",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "name": "get_directory_contact_history",
+    "description": "Retrieve the history for contacts in a directory. For the last page of results, the value associated with nextPage will be null. This API call is only available to XM Directory users.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/{contactId}/history",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "contactId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired contact"
+      },
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The desired history type to query with. Possible values: email, response, SMS, WhatsApp, ThirdPartyDistribution (default: email)"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of history entries to return per request (>= 1 and <= 1000, default: 100)",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contacts/get-directory-contact-history/",
+    "verified_on": "2026-12-07",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_opted_out_directory_contacts",
+    "description": "Retrieve the contacts, in a specific directory, who have opted out. For the last page of results, the value associated with nextPage will be null. This API call is only available to XM Directory users and is not available for XMD Lite directories.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/contacts/optedOutContacts",
+    "area": "Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the directory, also known as a pool ID"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 1 and <= 100, default: 100)",
+        "hidden": true
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The date before which unsubscribed contacts should be excluded. If excluded, all unsubscribed contacts are included regardless of the date on which they unsubscribed from the directory."
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/",
+    "verified_on": "2026-12-07",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_mailing_lists",
+    "description": "Return a list of the mailing lists in an XM Directory. For the last page of results, the value associated with nextPage will be null. Only available to XM Directory users; contactCount is an approximate value.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/mailinglists",
+    "area": "Mailing Lists",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID"
+      },
+      {
+        "name": "ownerId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "To query for shared mailing lists available to the user, set ownerId to a user-groupId."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 0, default: 100)",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination",
+        "hidden": true
+      },
+      {
+        "name": "includeCount",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "When set to true will include the contact count, when set false that count will show zero and the count will not occur."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/mailingLists/list-mailing-lists/",
+    "verified_on": "2026-12-07",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_mailing_list_opted_out_contacts",
+    "description": "Return a list of contacts in a mailing list who have opted out.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/mailinglists/{mailingListId}/optedOutContacts",
+    "area": "Mailing List Contacts",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID"
+      },
+      {
+        "name": "mailingListId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID for the desired mailing list"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of items to return per request (>= 1 and <= 50, default: 50)",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination",
+        "hidden": true
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The bounced date of the email from which to begin searching for opted-out contacts in the mailing list."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/mailingListContacts/list-mailing-list-opted-out-contacts/?_highlight=opted",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_contact_frequency_rules",
+    "description": "List all contact-frequency rules.",
+    "method": "GET",
+    "path": "/directories/{directoryId}/frequencyrules",
+    "area": "Contact Frequency",
+    "parameters": [
+      {
+        "name": "directoryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The directory ID, also known as a pool ID."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of items to return per request. (>= 1 and <= 500, default: 100)",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The start position for pagination.",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/contactFrequency/list-contact-frequency-rules/?_highlight=frequency",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_surveys",
+    "description": "Returns a list of all surveys, including metadata. For more information about using the survey APIs, see Managing Surveys.",
+    "method": "GET",
+    "path": "/surveys",
+    "area": "Surveys CRUD API",
+    "parameters": [
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/surveys/list-surveys/",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "offset"
+    }
+  },
+  {
+    "name": "list_survey_questions",
+    "description": "Return a list of a survey questions.",
+    "method": "GET",
+    "path": "/survey-definitions/{surveyId}/questions",
+    "area": "Qualtrics Survey API",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey Id"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/surveyDefinitions/get-questions/",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "get_survey_response",
+    "description": "Retrieves a survey response from a survey",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/responses/{responseId}",
+    "area": "Single Survey Responses",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "responseId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Response ID"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/singleResponses/get-response/",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "get_response_export_progress",
+    "description": "Retrieves the status of a response export for the given exportProgressId. Please note you will find the exportProgressId in the Export Responses POST response in the progressId field.",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/export-responses/{exportProgressId}",
+    "area": "Surveys Response Import/Export",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "exportProgressId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Export progressId returned by the start export call."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/get-export-progress/?_highlight=export&_highlight=responses",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "list_distributions",
+    "description": "Return a list of all distributions. The new string-based pagination functionality enables performance improvements. To opt in, append the query parameter useNewPaginationScheme=true.",
+    "method": "GET",
+    "path": "/distributions",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "mailingListId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Mailing list ID (e.g., CG_012345678901234)."
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
+      },
+      {
+        "name": "distributionRequestType",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Specify the type of distribution. Possible values are: Invite, ThankYou, Reminder, Email, Portal, PortalInvite, GeneratedInvite."
+      },
+      {
+        "name": "sendStartDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Start date filter in date-time format (e.g., 2017-07-21T17:32:28Z)."
+      },
+      {
+        "name": "sendEndDate",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "End date filter in date-time format (e.g., 2017-07-21T17:32:28Z)."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "Maximum number of items per page (>= 1 and <= 100, default: 100).",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Token for paginating through results.",
+        "hidden": true
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "Deprecated start position for pagination (>= 0, default: 0).",
+        "hidden": true
+      },
+      {
+        "name": "useNewPaginationScheme",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "Opt in to string-based pagination (default: false).",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/list-distributions/?_highlight=distributions",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "get_distribution",
+    "description": "Retrieve a distribution. The values are self evident, with the exception of: skip — skip sending email, e.g., due to contact frequency rules, block — e.g., (1) a circuit breaker to prevent send duplicates or (2) user marked the spam button.",
+    "method": "GET",
+    "path": "/distributions/{distributionId}",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "distributionId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "DistributionId"
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/get-distribution/?_highlight=distributions",
+    "verified_on": "2026-12-08"
+  },
+  {
+    "name": "list_distribution_links",
+    "description": "Returns a list of individual distribution links for an existing distribution. Email status always returns \"Email not sent\" and does not report respondent progress; intended only for links generated (but not sent) via Create Distribution.",
+    "method": "GET",
+    "path": "/distributions/{distributionId}/links",
+    "area": "Distributions",
+    "parameters": [
+      {
+        "name": "distributionId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "DistributionId"
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "SkipToken",
+        "hidden": true
+      },
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The ID of the survey to which the distribution belongs."
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "PageSize (>= 1 and <= 100, default: 100)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/distributions/list-distribution-links/?_highlight=links",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_sms_distributions",
+    "description": "Returns all SMS distributions for a survey This API uses a 16-second timeout instead of the default timeout.",
+    "method": "GET",
+    "path": "/distributions/sms",
+    "area": "SMS Distributions",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "query",
+        "type": "string",
+        "required": true,
+        "description": "The survey ID associated with the SMS distributions"
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "PageSize (>= 1 and <= 100, default: 100)",
+        "hidden": true
+      },
+      {
+        "name": "skipToken",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "SkipToken",
+        "hidden": true
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "Deprecated offset (>= 0, default: 0)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/sms/list-sms-distributions/?_highlight=sms",
+    "verified_on": "2026-12-08",
+    "pagination": {
+      "style": "skipToken"
+    }
+  },
+  {
+    "name": "list_tickets",
+    "description": "Using the provided query parameters, the API client can filter and retrieve a subset of tickets, instead of the entire collection if desired.",
+    "method": "GET",
+    "path": "/tickets",
+    "area": "Ticketing API",
+    "parameters": [
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)",
+        "hidden": true
+      },
+      {
+        "name": "pageSize",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The maximum number of tickets to return per request (>= 1 and <= 50, default: 50)",
+        "hidden": true
+      },
+      {
+        "name": "ownerId",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The owner of the ticket (^UR_[0-9a-zA-Z]{11,15}$)"
+      },
+      {
+        "name": "ticketStatus",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket status (>= 0)"
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket status (>= 0)"
+      },
+      {
+        "name": "priority",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "A singular ticket priority (>= 0 and <= 2; 0: Low, 1: Medium, 2: High)"
+      },
+      {
+        "name": "sortBy",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The attribute to sort results by"
+      },
+      {
+        "name": "order",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The order to sort results by. Possible values: asc, desc"
+      },
+      {
+        "name": "allTickets",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "A flag for returning all of an organization's tickets, if user is an admin"
+      },
+      {
+        "name": "newFormat",
+        "in": "query",
+        "type": "boolean",
+        "required": false,
+        "description": "Flag used to request the new list tickets response format."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/list-tickets/",
+    "verified_on": "2026-12-09",
+    "pagination": {
+      "style": "offset"
+    }
+  },
+  {
+    "name": "get_ticket_root_causes",
+    "description": "Using the ticket key, get the root causes for a ticket. This API call is only available to organizations that have purchased Closed Loop Follow Up. Organizations not enrolled will receive a 403 with the error code TIK_1.1.",
+    "method": "GET",
+    "path": "/tickets/{ticketKey}/rootCauses",
+    "area": "Ticketing API",
+    "parameters": [
+      {
+        "name": "ticketKey",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The key of the ticket (^T-[0-9]+$)"
+      },
+      {
+        "name": "language",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The language in which translations should be returned (if they are present)"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/get-ticket-root-causes/",
+    "verified_on": "2026-12-09"
+  },
+  {
+    "name": "get_ticket_export_status",
+    "description": "Get the export status for a given `exportId`. Use the `fileId` provided in the response body once the export status is complete to download the file.",
+    "method": "GET",
+    "path": "/ticket-exports/{exportId}/status",
+    "area": "Ticketing API",
+    "parameters": [
+      {
+        "name": "exportId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the export job"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/get-export-status/",
+    "verified_on": "2026-12-09"
+  },
+  {
+    "name": "list_users",
+    "description": "Return a list of all users in the collection. For more information about using the user APIs, see Managing Users.",
+    "method": "GET",
+    "path": "/users",
+    "area": "Users",
+    "parameters": [
+      {
+        "name": "username",
+        "in": "query",
+        "type": "string",
+        "required": false,
+        "description": "The username of a user. (<= 65536 characters)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/users/list-users/",
+    "verified_on": "2026-12-09",
+    "pagination": {
+      "style": "offset"
+    }
+  },
+  {
+    "name": "list_users_in_group",
+    "description": "Return a list of users in a specific group. Administrator Request: To use this call you must be a Qualtrics brand administrator.",
+    "method": "GET",
+    "path": "/groups/{groupId}/members",
+    "area": "Groups",
+    "parameters": [
+      {
+        "name": "groupId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id of the group (^GR_[0-9a-zA-Z]{11,15}$)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/groups/list-users-in-group/",
+    "verified_on": "2026-12-09",
+    "pagination": {
+      "style": "offset"
+    }
+  },
+  {
+    "name": "list_library_questions",
+    "description": "Lists the library questions for the caller of this API.",
+    "method": "GET",
+    "path": "/libraries/{libraryId}/survey/questions",
+    "area": "Library APIs",
+    "parameters": [
+      {
+        "name": "libraryId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The id for a specific library. (^[0-9a-zA-Z]{1,4}_[0-9a-zA-Z]{11,15}$)"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "type": "integer",
+        "required": false,
+        "description": "The start position for pagination (>= 0, default: 0)",
+        "hidden": true
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/libraries/list-library-questions/",
+    "verified_on": "2026-12-09",
+    "pagination": {
+      "style": "offset"
+    }
+  },
+  {
+    "name": "start_response_export",
+    "description": "Starts an export of a survey's responses. See the Response Import/Export API Overview for more detail on how to use this endpoint within a workflow.",
+    "method": "POST",
+    "path": "/surveys/{surveyId}/export-responses",
+    "area": "Surveys Response Import/Export API",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "format",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The format of the export file. Possible values: csv, json, ndjson, spss, tsv, xml (default: csv)"
+      },
+      {
+        "name": "breakoutSets",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, split multi-value fields into columns. (default: true)"
+      },
+      {
+        "name": "compress",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Compress the final export file as a ZIP file. (default: true)"
+      },
+      {
+        "name": "endDate",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Only export responses created before the specified date (or modified before if sortByLastModifiedDate is true), in date-time format. (default: 2100-01-01T01:00:00Z)"
+      },
+      {
+        "name": "exportResponsesInProgress",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Only export responses not yet complete. (default: false)"
+      },
+      {
+        "name": "filterId",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Filter ID to restrict exported responses to those matching the filter."
+      },
+      {
+        "name": "formatDecimalAsComma",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, use a comma as a decimal separator instead of a period. (default: false)"
+      },
+      {
+        "name": "includeDisplayOrder",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "If true, include display order information in your export. (default: false)"
+      },
+      {
+        "name": "limit",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Maximum number of responses to export (>= 0)."
+      },
+      {
+        "name": "multiselectSeenUnansweredRecode",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Recode seen-but-unanswered choices for multi-select questions with this value."
+      },
+      {
+        "name": "newlineReplacement",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Replace newline characters in survey responses with this value (CSV and TSV only)."
+      },
+      {
+        "name": "seenUnansweredRecode",
+        "in": "body",
+        "type": "integer",
+        "required": false,
+        "description": "Recode seen-but-unanswered questions with this value."
+      },
+      {
+        "name": "startDate",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Only export responses created after the specified date (or modified after if sortByLastModifiedDate is true), in date-time format. (default: 1970-01-01T01:00:00Z)"
+      },
+      {
+        "name": "timeZone",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Timezone used to determine response date values. (default: UTC)"
+      },
+      {
+        "name": "useLabels",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Export answer choice text instead of numeric recode values. (default: false)"
+      },
+      {
+        "name": "embeddedDataIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of Embedded Data IDs to export."
+      },
+      {
+        "name": "questionIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of Question IDs to export."
+      },
+      {
+        "name": "surveyMetadataIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "List of survey metadata field IDs to export."
+      },
+      {
+        "name": "continuationToken",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Continuation token from a previous export to retrieve new or updated responses."
+      },
+      {
+        "name": "allowContinuation",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Set to true to request a continuation token when the export finishes. (default: false)"
+      },
+      {
+        "name": "includeLabelColumns",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Export two columns (recode and label) for fields with answer labels. (default: false)"
+      },
+      {
+        "name": "sortByLastModifiedDate",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Sort responses by modified date instead of creation date. (default: false)"
+      },
+      {
+        "name": "includeWaveWeights",
+        "in": "body",
+        "type": "boolean",
+        "required": false,
+        "description": "Include Wave Name and Weight Segment fields if wave weighting is defined. (default: false)"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/create-export/?_highlight=export&_highlight=respon",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "get_response_export_file",
+    "description": "Retrieves the response export file after the file export process completes. By default, the export file is returned as a ZIP file, but you can request a different file format when you start the export.",
+    "method": "GET",
+    "path": "/surveys/{surveyId}/export-responses/{fileId}/file",
+    "area": "Surveys Response Import/Export API",
+    "parameters": [
+      {
+        "name": "surveyId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "Survey ID"
+      },
+      {
+        "name": "fileId",
+        "in": "path",
+        "type": "string",
+        "required": true,
+        "description": "The ID given to you after running your Export Progress call. Note that unlike the legacy v3 export API, the fileId is different than the exportId provided after export creation."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/responseImportsExports/get-export-file/",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "start_audit_export",
+    "description": "This will create a new export job to download audit event data. To use this call you must be a Qualtrics brand administrator.",
+    "method": "POST",
+    "path": "/audit-exports",
+    "area": "Enterprise Audit Service",
+    "parameters": [
+      {
+        "name": "eventName",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "Audit event name to export."
+      },
+      {
+        "name": "userId",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "User ID filter (e.g., UR_123456789)."
+      },
+      {
+        "name": "startDate",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "Start date in date-time format (e.g., 2022-01-15T19:23:51Z)."
+      },
+      {
+        "name": "endDate",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "End date in date-time format (e.g., 2022-01-16T19:23:51Z). Defaults to current time; if current time is not in the same calendar month as startDate, it throws a 400 error."
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/audit-exports/create-export/?_highlight=export&_highlight=audit",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "name": "create_ticket_export",
+    "description": "Create a new export job to download tickets. Use the exportId provided in a successful response to begin polling for the export status. A single user is allowed to have 3 running exports at a given time. The API returns 409 error if a new export request is sent when there are already 3 running exports. You should wait for one of them to finish before creating a new export. You cannot make cross-datacenter proxy calls to this endpoint.",
+    "method": "POST",
+    "path": "/ticket-exports",
+    "area": "Ticketing API",
+    "parameters": [
+      {
+        "name": "fileType",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The file type of the exported file. Values are case sensitive. Possible values: csv, tsv, json (example: csv)"
+      },
+      {
+        "name": "filename",
+        "in": "body",
+        "type": "string",
+        "required": true,
+        "description": "The name used for the exported file."
+      },
+      {
+        "name": "delimiter",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "The character for separating columns in CSV or TSV file types. Defaulted to ',' for CSV. Defaulted to '\\t' for TSV. Delimiter should not be provided for the TSV filetype. Delimiter will be ignored for the JSON filetype. Possible values: , , ;"
+      },
+      {
+        "name": "decimalSeparator",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "The separator used for numerical fields. For CSV file type, using comma for both delimiter and decimalSeparator is not supported. Possible values: , , ."
+      },
+      {
+        "name": "sourceIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets originating from the provided source projects."
+      },
+      {
+        "name": "ticketStatusIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket statuses. Valid statuses for the brand can be queried using GET /tickets/statuses API (>= 0)."
+      },
+      {
+        "name": "priorityIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket priorities. Valid values are 0 (Low priority), 1 (Medium priority), 2 (High priority). If a value is not provided, tickets with all priorities will be included in the export (>= 0 and <= 2)."
+      },
+      {
+        "name": "ownerIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket owners."
+      },
+      {
+        "name": "roleIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided roles."
+      },
+      {
+        "name": "ticketGroupIds",
+        "in": "body",
+        "type": "array",
+        "required": false,
+        "description": "Only export tickets with the provided ticket groups."
+      },
+      {
+        "name": "createdAtDates",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "description": "Filter by creation date range (startDate and endDate)."
+      },
+      {
+        "name": "updatedAtDates",
+        "in": "body",
+        "type": "object",
+        "required": false,
+        "description": "Filter by last updated date range (startDate and endDate)."
+      },
+      {
+        "name": "timezone",
+        "in": "body",
+        "type": "string",
+        "required": false,
+        "description": "Timezone used to determine response date values. Data is recorded in UTC, and this will translate that value to your local time. See Dates and Times for more information on time zone format. If this parameter is not provided, dates are exported in UTC/GMT. (default: UTC, example: America/Chicago)"
+      }
+    ],
+    "source_url": "https://developer-docs.qualtrics.com/docs/public-api/tickets/create-ticket-export/?_highlight=ticket&_highlight=expo",
+    "verified_on": "2026-12-13"
+  }
+]
